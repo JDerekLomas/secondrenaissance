@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 
 // Server-side client with service role key (bypasses RLS)
 // Use this in API routes for worker operations
@@ -13,20 +13,8 @@ export function createServerClient() {
 }
 
 // Get user from auth header in API routes
-export async function getUserFromRequest(request: Request) {
-  const authHeader = request.headers.get('Authorization');
-  if (!authHeader?.startsWith('Bearer ')) {
-    return null;
-  }
-
-  const token = authHeader.slice(7);
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-  const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
-  const { data: { user }, error } = await supabase.auth.getUser(token);
-  if (error || !user) {
-    return null;
-  }
-
-  return user;
+// Translation accounts are closed (the data left Supabase Auth in Dec 2026), so no request
+// carries a signed-in user.
+export async function getUserFromRequest(_request: Request): Promise<{ id: string; email?: string } | null> {
+  return null;
 }

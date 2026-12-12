@@ -464,7 +464,7 @@ PYTHONUNBUFFERED=1 python scripts/enrich_safe.py 10000 4 4
         overflow: 'auto',
       }}>
         <pre style={{ margin: 0 }}>{`# Search for Protestant astronomy texts
-curl "https://ykhxaecbbxaaqlujuzde.supabase.co/rest/v1/ustc_enrichments\\
+curl "https://[api]/rest/v1/ustc_enrichments\\
   ?religious_tradition=eq.Protestant\\
   &subject_tags=cs.[\"astronomy\"]" \\
   -H "apikey: [key]"

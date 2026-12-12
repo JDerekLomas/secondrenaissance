@@ -1,12 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { supabase } from '@/lib/supabase';
 
-const supabase = createClient(
-  "https://ykhxaecbbxaaqlujuzde.supabase.co",
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlraHhhZWNiYnhhYXFsdWp1emRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUwNjExMDEsImV4cCI6MjA4MDYzNzEwMX0.O2chfnHGQWLOaVSFQ-F6UJMlya9EzPbsUh848SEOPj4"
-);
 
 const ERA_COLORS: Record<string, string> = {
   classical: '#546b8a', medieval: '#9e4a3a', renaissance: '#c9a86c',
